@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+target/
+*.log
+# a patch handed around by hand (applied during a round, never a source file)
+*.patch
+.DS_Store
+
+tests/fault/.scratch/
+tests/fault/evidence/

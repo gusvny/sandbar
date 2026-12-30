@@ -1,0 +1,62 @@
+#![cfg(feature = "ui-tests")]
+
+use chrono::TimeZone;
+use gpui::{Bounds, EntityInputHandler, FontWeight, Hsla, Pixels, TestAppContext, point, px};
+use serde_json::json;
+
+use sandbar_ui::harness::Harness;
+use sandbar_ui::knowledge;
+use sandbar_ui::livehtml::Open;
+use sandbar_ui::scroll::MessageJump;
+use sandbar_ui::state::{CentreTab, Effect, Msg, RailTab, Sheet};
+use sandbar_ui::strings;
+use sandbar_ui::tasklist::Group;
+use sandbar_ui::taskpane::TaskPane;
+use sandbar_ui::ui::app::{self as ui_app, QuitApp};
+
+mod common;
+use common::*;
+
+include!("knowledge_reader.rs");
+include!("rail.rs");
+include!("waiting_rows.rs");
+include!("composer.rs");
+include!("reading_place.rs");
+include!("events.rs");
+include!("projects.rs");
+include!("task_page.rs");
+include!("verdict.rs");
+include!("task_usage.rs");
+include!("detail_header.rs");
+include!("pr_chips.rs");
+include!("findings.rs");
+include!("task_tabs.rs");
+include!("timeline.rs");
+include!("changes.rs");
+include!("chat_layout.rs");
+include!("live_html.rs");
+include!("steering.rs");
+include!("errors.rs");
+include!("starting.rs");
+include!("notice.rs");
+include!("gateway.rs");
+include!("frames.rs");
+include!("turn_details.rs");
+include!("bots.rs");
+include!("bot_tasks.rs");
+include!("bot_looks.rs");
+include!("bot_reopen.rs");
+include!("bot_goal.rs");
+include!("auto_approve.rs");
+include!("quit.rs");
+include!("checks.rs");
+include!("pane_window.rs");
+include!("standing.rs");
+include!("stream_end.rs");
+include!("sending.rs");
+include!("in_place.rs");
+include!("reads.rs");
+include!("pictures.rs");
+include!("sent.rs");
+include!("viewer.rs");
+include!("previews.rs");

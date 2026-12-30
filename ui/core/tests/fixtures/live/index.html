@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sandbar live page</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <h1 id="title">Loading…</h1>
+    <p class="lead">
+      This page is the sandbar front-end's live-HTML fixture. It is served from the workspace
+      through the <code>sandbar://</code> scheme, so every asset below is a relative path
+      resolved against this file's directory.
+    </p>
+    <img src="dot.png" width="64" height="64" alt="A green dot">
+    <p>The script <code>app.js</code> writes the document title into the heading above and
+      the footer below, which proves that <code>&lt;script src&gt;</code> runs.</p>
+    <p>
+      <a href="second.html">A relative link inside the workspace</a> stays in the page, and
+      <a href="https://example.com/">an outside link</a> opens in the system browser.
+    </p>
+    <p>
+      <label for="name">A field of the page</label>
+      <input id="name" placeholder="type here">: while it has the focus the page keeps the
+      keyboard, wherever the pointer goes; a click anywhere else, or Escape, hands it back.
+    </p>
+  </main>
+  <footer id="foot"></footer>
+  <div class="long">
+    <p>Scroll inside this page: the text below is long enough to overflow. When the page
+    reaches its bottom edge, the rest of the wheel goes to the chat.</p>
+  </div>
+</body>
+</html>

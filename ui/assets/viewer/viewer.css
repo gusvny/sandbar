@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f4f6;
+  --fg: #1d1d1f;
+  --muted: #6e6e73;
+  --paper-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --panel: #ffffff;
+  --line: #d9d9de;
+  --head: #ececf0;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1e1e20;
+  --fg: #f2f2f2;
+  --muted: #98989d;
+  --paper-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --panel: #2a2a2c;
+  --line: #48484e;
+  --head: #3a3a3f;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+#host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+#host > canvas {
+  display: block;
+  margin: 16px auto;
+  background: #fff;
+  box-shadow: var(--paper-shadow);
+}
+#host > img {
+  display: block;
+  margin: 16px auto;
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 32px);
+}
+#host.three {
+  margin: 0;
+  background: transparent;
+}
+#host.three > canvas {
+  margin: 0;
+  box-shadow: none;
+}
+#host.sheet {
+  margin: 0;
+}
+#host.sheet > * {
+  margin: 0;
+}
+#host.table {
+  overflow: auto;
+}
+#host.table > table {
+  margin: 16px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--panel);
+  color: var(--fg);
+  box-shadow: var(--paper-shadow);
+  font: 12px "SF Mono", Menlo, Consolas, monospace;
+  -webkit-user-select: text;
+  user-select: text;
+}
+#host.table th,
+#host.table td {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 4px 10px;
+  text-align: left;
+  vertical-align: top;
+  white-space: pre;
+  max-width: 40ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#host.table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--head);
+  font-weight: 600;
+}
+#host.table tbody tr:nth-child(odd) td {
+  background: rgba(127, 127, 127, 0.06);
+}
+#host.pages {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+#host.pages > * {
+  margin: 16px auto;
+}
+#note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--muted);
+  white-space: pre-wrap;
+  padding: 24px;
+}
+#note[hidden] {
+  display: none;
+}

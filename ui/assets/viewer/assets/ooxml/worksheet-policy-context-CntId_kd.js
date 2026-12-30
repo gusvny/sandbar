@@ -1,0 +1,1 @@
+import{t as a}from"./worksheet-policy-G1KBtmuQ.js";var e=new WeakMap;function o(t,n){e.set(t,n)}function i(t){return e.get(t)??a}function s(t,n){let r=e.get(t);r===void 0?e.delete(n):e.set(n,r)}export{i as n,s as r,o as t};

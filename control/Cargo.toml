@@ -1,0 +1,48 @@
+[package]
+name = "sandbar-ctl"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.92"
+description = "sandbar control plane: HTTP API on 127.0.0.1 plus the Temporal worker hosting the builtin quickdev workflow"
+publish = false
+
+[[bin]]
+name = "sandbar"
+path = "src/main.rs"
+
+[[bin]]
+name = "sandbar-app"
+path = "src/bin/sandbar-app.rs"
+
+[dependencies]
+sandbar-agent = { path = "../agent" }
+temporalio-sdk = { version = "1.3", features = ["experimental"] }
+temporalio-client = "1.3"
+temporalio-common = { version = "1.3", features = ["vendored-protox"] }
+temporalio-macros = "1.3"
+temporalio-workflow = "1.3"
+futures = "0.3"
+tokio.workspace = true
+url = "2"
+anyhow = "1"
+serde.workspace = true
+serde_json.workspace = true
+rusqlite = { version = "0.37", features = ["bundled"] }
+toml = "0.8"
+rand = "0.8"
+base64 = "0.22"
+ring = "0.17"
+regex = "1"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio", "query"] }
+reqwest.workspace = true
+chrono.workspace = true
+libc = "0.2"
+rpi-agent.workspace = true
+rpi-ai.workspace = true
+async-trait = "0.1"
+schemars = { version = "0.8", features = ["preserve_order"] }
+tokio-util = "0.7"
+
+[dev-dependencies]
+sandbar-ui-core = { path = "../ui/core" }
+prost = "0.14"

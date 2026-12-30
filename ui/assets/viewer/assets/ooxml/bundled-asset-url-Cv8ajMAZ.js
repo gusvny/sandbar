@@ -1,0 +1,1 @@
+function o(){let t=globalThis,e=t.document?.baseURI??t.location?.href;return typeof e=="string"?e:void 0}function i(t,e){let n=o();if(t.startsWith("/")&&n){let r;try{r=new URL("/",e)}catch{}if(!r||r.protocol==="file:")try{return new URL(t,n).href}catch{}}return new URL(t,e).href}export{i as n,o as t};

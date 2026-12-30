@@ -1,0 +1,38 @@
+[package]
+name = "sandbar-agent"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.92"
+description = "sandbar's agent runtime: the in-process developer and reviewer rounds, session turns, the Seatbelt sandbox, the transcript helpers and the role prompts"
+publish = false
+
+[dependencies]
+rpi-agent.workspace = true
+rpi-ai.workspace = true
+rpi-tools.workspace = true
+rpi-harness.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+chrono.workspace = true
+anyhow = "1"
+toml = "0.8"
+async-trait = "0.1"
+# web_fetch's HTML reduction: a zero-dependency HTML-to-text parser (it skips
+# script/style/title, keeps links as "text (url)" and decodes entities). Plain text is
+# the readable form the tool returns; no Markdown renderer is needed.
+nanohtml2text = "0.3"
+tokio-util = "0.7"
+base64 = "0.22"
+rand = "0.8"
+libc = "0.2"
+sha2 = "0.10"
+
+[dev-dependencies]
+# Tests only: the moved tests still run against the control plane's real store and gateway
+# client. A dev-dependency cycle is legal: control depends on this crate, and only this
+# crate's tests link control back.
+sandbar-ctl = { path = "../control" }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio", "query"] }
+tempfile.workspace = true

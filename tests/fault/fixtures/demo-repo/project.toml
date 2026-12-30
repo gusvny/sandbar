@@ -1,0 +1,11 @@
+# Stand-in project declaration for skeleton 1 (shape only; fields follow contract v0).
+name = "demo"
+[[repos]]
+name = "demo-repo"
+land_branch = "main"
+
+[gate]
+command = "./gate.sh"
+
+[environment]
+mode = "isolated"

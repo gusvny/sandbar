@@ -1,0 +1,28 @@
+# The engine repository's Cargo workspace: the control plane, the agent runtime it calls in
+# process, and the front-end's platform-independent logic. `ui/` (the GPUI app) stays a
+# workspace of its own, excluded below: GPUI's build (runtime shaders, pinned `=0.2.2`) cannot
+# build where this workspace's tests run (the runner image is Linux), and its lockfile and
+# profile are its own. It reaches `ui/core`, a member here, by path.
+[workspace]
+members = ["control", "agent", "ui/core"]
+exclude = ["ui"]
+resolver = "3"
+
+[workspace.dependencies]
+# The shared versions: one declaration, every member that uses one takes it from here.
+rpi-agent = "1.4.0"
+rpi-ai = { version = "1.4.0", features = ["providers"] }
+rpi-tools = "1.4.0"
+rpi-harness = "1.4.0"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+# The workspace's members take a version from here; today no member names this one
+# directly (it arrives transitively), so nothing declares it with `workspace = true` yet.
+tempfile = "3"
+
+# The release build's optimisation level: control's today, unchanged by the move to a workspace.
+[profile.release]
+opt-level = 2
